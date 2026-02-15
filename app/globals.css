@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Exactly 4 colors */
+  --color-bg: #F7F6F3;
+  --color-ink: #1a1a1a;
+  --color-muted: #6b6b6b;
+  --color-accent: #8B0000;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+/* Serif headings with generous spacing */
+.font-heading {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+  letter-spacing: 0.06em;
+}
+
+/* Resume theme accent (headings, borders) */
+.resume-theme h2 {
+  color: var(--resume-accent, var(--color-ink));
+}
+.resume-theme.border-accent {
+  border-color: var(--resume-accent, var(--color-ink));
+}
+
+/* Print: hide UI, show only resume, white background, no accents */
+@media print {
+  body {
+    background: #fff !important;
+    color: #1a1a1a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .resume-print-area {
+    background: #fff !important;
+    color: #1a1a1a !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .resume-print-area * {
+    color: #1a1a1a !important;
+    border-color: rgba(0, 0, 0, 0.15) !important;
+  }
+
+  .resume-print-area a {
+    color: #1a1a1a !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Avoid splitting project/experience entries across pages */
+  .resume-print-area ul li {
+    page-break-inside: avoid;
+  }
+
+  .resume-print-area section {
+    page-break-inside: avoid;
+  }
+
+  /* Consistent margins for printed page */
+  @page {
+    margin: 1.5cm;
+  }
+}
